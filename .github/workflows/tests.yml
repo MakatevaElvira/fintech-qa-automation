@@ -4,7 +4,7 @@ on:
   push:
   pull_request:
   schedule:
-    - cron: "0 6 * * 1-5"   # UI regression on weekdays
+    - cron: "0 6 * * 1" # weekly regression, Mondays
   workflow_dispatch:
     inputs:
       workers:
@@ -29,6 +29,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.13"
+          prune-cache: false
       - run: uv sync
       - run: uv run playwright install --with-deps chrome
 
